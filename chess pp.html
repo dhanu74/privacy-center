@@ -1,0 +1,567 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy — Chess | Rupanwar Technology</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-page: #f4f6f9;
+            --bg-card: #ffffff;
+            --bg-subtle: #f8fafc;
+            --bg-accent-soft: #eef4ff;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --accent: #1d4ed8;
+            --accent-hover: #1e40af;
+            --border: #e2e8f0;
+            --border-strong: #cbd5e1;
+            --success-bg: #ecfdf5;
+            --success-text: #065f46;
+            --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+            --shadow-md: 0 10px 30px -5px rgba(15, 23, 42, 0.07);
+            --radius-lg: 16px;
+            --radius-md: 10px;
+            --radius-sm: 6px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-primary);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+            padding: 2rem 1rem 4rem;
+        }
+
+        /* Header Banner */
+        .hero-header {
+            max-width: 880px;
+            margin: 0 auto 1.75rem;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #1e3a8a 100%);
+            color: #ffffff;
+            border-radius: var(--radius-lg);
+            padding: 2.75rem 2.5rem;
+            box-shadow: var(--shadow-md);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-header::after {
+            content: "♞";
+            position: absolute;
+            right: 2rem;
+            bottom: -1.5rem;
+            font-size: 9rem;
+            opacity: 0.06;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .brand-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            padding: 0.35rem 0.85rem;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            color: #e2e8f0;
+        }
+
+        .hero-header h1 {
+            font-size: 2.15rem;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            margin-bottom: 0.5rem;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            color: #cbd5e1;
+            font-size: 1rem;
+            max-width: 620px;
+            margin-bottom: 1.5rem;
+        }
+
+        .meta-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.25rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.14);
+            font-size: 0.875rem;
+            color: #cbd5e1;
+        }
+
+        .meta-item strong {
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        /* Quick Highlights Strip */
+        .highlights-grid {
+            max-width: 880px;
+            margin: 0 auto 1.75rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .highlight-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 1.15rem 1.25rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .highlight-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-muted);
+            margin-bottom: 0.25rem;
+        }
+
+        .highlight-value {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        /* Main Policy Container */
+        .policy-container {
+            max-width: 880px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            padding: 2.75rem 2.5rem;
+        }
+
+        .intro-text {
+            font-size: 1.02rem;
+            color: var(--text-secondary);
+            padding-bottom: 1.75rem;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 2rem;
+        }
+
+        /* Table of Contents */
+        .toc-box {
+            background: var(--bg-subtle);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 1.25rem 1.5rem;
+            margin-bottom: 2.25rem;
+        }
+
+        .toc-title {
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            margin-bottom: 0.75rem;
+        }
+
+        .toc-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 0.5rem 1.5rem;
+        }
+
+        .toc-list a {
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 0.92rem;
+            font-weight: 500;
+            transition: color 0.15s ease;
+        }
+
+        .toc-list a:hover {
+            color: var(--accent-hover);
+            text-decoration: underline;
+        }
+
+        /* Policy Sections */
+        section {
+            margin-bottom: 2.5rem;
+            scroll-margin-top: 1.5rem;
+        }
+
+        section:last-of-type {
+            margin-bottom: 0;
+        }
+
+        h2 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .section-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            background: var(--bg-accent-soft);
+            color: var(--accent);
+            font-size: 0.85rem;
+            font-weight: 700;
+            border-radius: 8px;
+            flex-shrink: 0;
+        }
+
+        h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 1.35rem 0 0.5rem;
+        }
+
+        p {
+            color: var(--text-secondary);
+            margin-bottom: 0.95rem;
+            font-size: 0.97rem;
+        }
+
+        ul, ol {
+            color: var(--text-secondary);
+            padding-left: 1.4rem;
+            margin-bottom: 1rem;
+            font-size: 0.97rem;
+        }
+
+        li {
+            margin-bottom: 0.45rem;
+        }
+
+        li strong {
+            color: var(--text-primary);
+        }
+
+        code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.86em;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border);
+            padding: 0.15rem 0.45rem;
+            border-radius: var(--radius-sm);
+            color: #0f172a;
+        }
+
+        /* AdMob ID Card */
+        .id-box {
+            background: var(--bg-subtle);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--accent);
+            border-radius: var(--radius-md);
+            padding: 1.1rem 1.35rem;
+            margin: 1.1rem 0 1.35rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .id-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.92rem;
+        }
+
+        .id-row span {
+            font-weight: 600;
+            color: var(--text-primary);
+            min-width: 120px;
+        }
+
+        /* Info Callout */
+        .callout {
+            background: var(--bg-accent-soft);
+            border: 1px solid #bfdbfe;
+            border-radius: var(--radius-md);
+            padding: 1.1rem 1.35rem;
+            margin: 1.1rem 0;
+            font-size: 0.94rem;
+            color: #1e3a8a;
+        }
+
+        .callout strong {
+            color: #172554;
+        }
+
+        /* Links */
+        a.ext-link {
+            color: var(--accent);
+            font-weight: 500;
+            text-decoration: none;
+            border-bottom: 1px solid rgba(29, 78, 216, 0.3);
+            transition: border-color 0.15s ease, color 0.15s ease;
+        }
+
+        a.ext-link:hover {
+            color: var(--accent-hover);
+            border-bottom-color: var(--accent-hover);
+        }
+
+        /* Contact Card */
+        .contact-card {
+            background: var(--bg-subtle);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 1.35rem 1.5rem;
+            margin-top: 0.75rem;
+        }
+
+        .contact-card p {
+            margin-bottom: 0.35rem;
+        }
+
+        .contact-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Footer */
+        footer {
+            max-width: 880px;
+            margin: 1.75rem auto 0;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* Responsive Tweaks */
+        @media (max-width: 640px) {
+            body {
+                padding: 1rem 0.75rem 3rem;
+            }
+
+            .hero-header,
+            .policy-container {
+                padding: 1.75rem 1.35rem;
+            }
+
+            .hero-header h1 {
+                font-size: 1.65rem;
+            }
+
+            h2 {
+                font-size: 1.2rem;
+            }
+        }
+
+        @media print {
+            body {
+                background: #ffffff;
+                padding: 0;
+            }
+            .hero-header {
+                background: #0f172a !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .policy-container, .highlight-card {
+                box-shadow: none;
+                border: 1px solid #cbd5e1;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero-header">
+        <div class="brand-badge">Rupanwar Technology • Android Application</div>
+        <h1>Privacy Policy for Chess</h1>
+        <p class="hero-subtitle">Transparent information on how your gameplay data is stored locally on your device and how third-party advertising services operate.</p>
+        <div class="meta-bar">
+            <div class="meta-item"><strong>Effective Date:</strong> December 14, 2026</div>
+            <div class="meta-item"><strong>Category:</strong> Board & Puzzle Game</div>
+            <div class="meta-item"><strong>Age Rating:</strong> PEGI 3 / Everyone</div>
+        </div>
+    </header>
+
+    <div class="highlights-grid">
+        <div class="highlight-card">
+            <div class="highlight-label">Account Required</div>
+            <div class="highlight-value">None (Zero Sign-Up)</div>
+        </div>
+        <div class="highlight-card">
+            <div class="highlight-label">Gameplay Storage</div>
+            <div class="highlight-value">100% On-Device Local</div>
+        </div>
+        <div class="highlight-card">
+            <div class="highlight-label">Ad Partner</div>
+            <div class="highlight-value">Google AdMob SDK</div>
+        </div>
+        <div class="highlight-card">
+            <div class="highlight-label">Compliance</div>
+            <div class="highlight-value">Google Play, GDPR & COPPA</div>
+        </div>
+    </div>
+
+    <main class="policy-container">
+        <p class="intro-text">
+            This Privacy Policy governs the manner in which <strong>Chess</strong> ("the App," "we," "our," or "us"), developed by <strong>Rupanwar Technology</strong>, handles information from users ("User," "you," or "your") of the Android mobile application. This policy is designed to meet Google Play Developer Program Policies, the General Data Protection Regulation (GDPR), and the Children’s Online Privacy Protection Act (COPPA).
+        </p>
+
+        <nav class="toc-box" aria-label="Table of Contents">
+            <div class="toc-title">Contents</div>
+            <ul class="toc-list">
+                <li><a href="#collection">1. Information Collection & Use</a></li>
+                <li><a href="#admob">2. Third-Party Service Providers</a></li>
+                <li><a href="#children">3. Children's Privacy</a></li>
+                <li><a href="#security">4. Data Security</a></li>
+                <li><a href="#retention">5. Local Data Retention & Deletion</a></li>
+                <li><a href="#updates">6. Changes to This Privacy Policy</a></li>
+                <li><a href="#contact">7. Contact Us</a></li>
+            </ul>
+        </nav>
+
+        <section id="collection">
+            <h2><span class="section-num">1</span> Information Collection and Use</h2>
+            
+            <h3>No Account Registration or Direct Personal Data Collection</h3>
+            <p>
+                <strong>Chess</strong> does not require user sign-up, login, or account creation. We do not directly collect, transmit, or store personally identifiable information (PII)—such as your name, email address, phone number, physical address, or contact list—on external servers.
+            </p>
+
+            <h3>Local Data Storage</h3>
+            <p>
+                All gameplay data is stored strictly locally on your Android device using Android’s <code>SharedPreferences</code> storage framework. This includes:
+            </p>
+            <ul>
+                <li>Board themes, piece styles, and audio/visual preferences</li>
+                <li>Puzzle statistics and level progression</li>
+                <li>Match history logs and engine difficulty settings</li>
+            </ul>
+            <p>
+                This local data remains solely on your device, is never uploaded to our servers, and cannot be accessed by us.
+            </p>
+        </section>
+
+        <section id="admob">
+            <h2><span class="section-num">2</span> Third-Party Service Providers (Google AdMob)</h2>
+            <p>
+                To provide the App free of charge, we integrate <strong>Google AdMob</strong> (Google Mobile Ads SDK) to serve advertisements. While we do not directly collect personal information, third-party advertising SDKs may automatically collect certain technical and device signals to deliver, personalize, and measure ads.
+            </p>
+
+            <div class="id-box">
+                <div class="id-row">
+                    <span>AdMob App ID:</span>
+                    <code>ca-app-pub-8505665781623796~2716642060</code>
+                </div>
+                <div class="id-row">
+                    <span>Ad Unit ID:</span>
+                    <code>ca-app-pub-8505665781623796/5905912189</code>
+                </div>
+            </div>
+
+            <h3>Data Collected by Google AdMob</h3>
+            <p>Google AdMob may collect and process the following categories of information:</p>
+            <ul>
+                <li><strong>Device and Advertising Identifiers:</strong> Google Advertising ID (AAID), device model, operating system version, screen resolution, and system language settings.</li>
+                <li><strong>Non-Precise Location Data:</strong> Coarse location information inferred from your IP address (such as country or city) for regional ad delivery and regulatory compliance.</li>
+                <li><strong>Ad Interaction & Diagnostic Data:</strong> App launch events, ad impressions, clicks, crash logs, and performance diagnostics used to prevent ad fraud, maintain security, and measure ad effectiveness.</li>
+            </ul>
+
+            <div class="callout">
+                <strong>Managing Ad Preferences:</strong> Depending on your region (such as the EEA or UK), you may see a consent dialog allowing you to choose between personalized and non-personalized ads. You can also reset or delete your advertising identifier anytime on Android via <strong>Settings > Google > Ads > Reset advertising ID</strong> or <strong>Delete advertising ID</strong>.
+            </div>
+
+            <p>
+                To learn more about how Google handles data in advertising products, please review Google’s official documentation:
+                <br>
+                <a class="ext-link" href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">
+                    Google Privacy & Terms – How Google uses information from sites or apps that use our services →
+                </a>
+            </p>
+        </section>
+
+        <section id="children">
+            <h2><span class="section-num">3</span> Children's Privacy (COPPA and GDPR Compliance)</h2>
+            <p>
+                <strong>Chess</strong> is rated for a General Audience (PEGI 3 / Everyone) and is built to be suitable for players of all ages. We do not knowingly collect, solicit, or store personally identifiable information from children under the age of 13 (or under the age of 16 in the European Economic Area) without verifiable parental consent.
+            </p>
+            <p>
+                Advertisements served through Google AdMob are configured to align with general-audience and applicable child-directed content guidelines. If you are a parent or guardian and believe personal data has been inadvertently collected through a third-party service, please contact us immediately so we can assist in addressing the matter.
+            </p>
+        </section>
+
+        <section id="security">
+            <h2><span class="section-num">4</span> Data Security</h2>
+            <p>
+                Because your gameplay settings and progress are stored locally on your device, their protection relies on your Android device’s built-in security features (such as screen locks and OS-level encryption). All network communications between the Google Mobile Ads SDK and Google’s servers are encrypted in transit using Transport Layer Security (HTTPS/TLS).
+            </p>
+        </section>
+
+        <section id="retention">
+            <h2><span class="section-num">5</span> Local Data Retention and Deletion</h2>
+            <p>
+                We do not store or retain any user data on external servers. Your local settings, puzzle statistics, and match history remain on your device only while the App is installed.
+            </p>
+            <p>You have full control over your local data and can permanently erase it at any time using either method below:</p>
+            <ol>
+                <li><strong>Clear App Storage:</strong> Navigate to your Android device’s <strong>Settings > Apps > Chess > Storage & cache > Clear storage / Clear data</strong>.</li>
+                <li><strong>Uninstall the App:</strong> Uninstalling <strong>Chess</strong> from your device automatically deletes all associated <code>SharedPreferences</code> files and local data.</li>
+            </ol>
+        </section>
+
+        <section id="updates">
+            <h2><span class="section-num">6</span> Changes to This Privacy Policy</h2>
+            <p>
+                We may update this Privacy Policy periodically to reflect updates in legal requirements, Google Play policies, or App features. Any revisions will be posted on this page with an updated "Effective Date" at the top. You are encouraged to review this page periodically for any changes.
+            </p>
+        </section>
+
+        <section id="contact">
+            <h2><span class="section-num">7</span> Contact Us</h2>
+            <p>
+                If you have any questions, concerns, or requests regarding this Privacy Policy or the data practices of <strong>Chess</strong>, please reach out to us:
+            </p>
+            <div class="contact-card">
+                <p><strong>Developer:</strong> Rupanwar Technology</p>
+                <p><strong>Email:</strong> <code>dhananjayru74@gmail.com</code></p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        © 2026 Rupanwar Technology. All rights reserved.
+    </footer>
+
+</body>
+</html>
+
+```
