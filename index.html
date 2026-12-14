@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policies</title>
+<!--
+  PRIVACY POLICY HUB FOR GITHUB PAGES
+
+  Setup (one time):
+    1. Put this file in the root of a public GitHub repository and name it index.html
+    2. Repository Settings > Pages > Deploy from a branch > main / (root)
+    3. After that, add one .html file per app to the root (for example my-app.html).
+       It appears here automatically, and its link is:
+       https://yourname.github.io/your-repo/my-app
+
+  It finds your repository from the site address, so nothing needs editing.
+  Only if you use a custom domain, fill in owner and repo in CONFIG below.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #EDF0F3;
+    --ink: #13202C;
+    --muted: #5C6B7A;
+    --rule: #CBD3DB;
+    --accent: #2446D6;
+    --hover: #E3E8EE;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0E151C;
+      --ink: #E7ECF1;
+      --muted: #8D9BA9;
+      --rule: #26323E;
+      --accent: #8CA5FF;
+      --hover: #15202A;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Familjen Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  main {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: clamp(2rem, 8vw, 5rem) 1.25rem 4rem;
+  }
+
+  h1 {
+    margin: 0 0 0.75rem;
+    font-size: clamp(1.75rem, 6vw, 3.25rem);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    overflow-wrap: anywhere;
+  }
+  .lede {
+    margin: 0 0 2.25rem;
+    color: var(--muted);
+    max-width: 52ch;
+  }
+
+  .tools { display: flex; gap: 0.5rem; }
+  .sr {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); white-space: nowrap;
+  }
+  input[type="search"] {
+    flex: 1;
+    min-width: 0;
+    padding: 0.7rem 0.9rem;
+    font: inherit;
+    color: var(--ink);
+    background: transparent;
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+  }
+  input[type="search"]::placeholder { color: var(--muted); }
+
+  button {
+    font: inherit;
+    font-size: 0.9rem;
+    color: var(--ink);
+    background: transparent;
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 0.5rem 0.85rem;
+    cursor: pointer;
+  }
+  button:hover { border-color: var(--accent); color: var(--accent); }
+
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .count { margin: 1.25rem 0 0.5rem; color: var(--muted); font-size: 0.9rem; min-height: 1.4em; }
+  #status { margin: 1rem 0; color: var(--muted); max-width: 60ch; }
+  #status:empty { display: none; }
+  #status.error { color: var(--ink); border-left: 3px solid var(--accent); padding-left: 0.9rem; }
+
+  ul { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--rule); }
+  li { display: flex; align-items: center; gap: 0.5rem; border-top: 1px solid var(--rule); }
+  li[hidden] { display: none; }
+  li:hover { background: var(--hover); }
+  ul:empty { display: none; }
+
+  a.open {
+    flex: 1;
+    min-width: 0;
+    display: block;
+    padding: 0.9rem 0.75rem;
+    color: inherit;
+    text-decoration: none;
+  }
+  .name { display: block; font-size: 1.15rem; font-weight: 500; overflow-wrap: anywhere; }
+  a.open:hover .name { color: var(--accent); }
+  .path {
+    display: block;
+    margin-top: 0.15rem;
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.8125rem;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+  }
+  .path b { font-weight: 600; color: var(--ink); }
+  li > button { margin-right: 0.75rem; flex: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Privacy policies</h1>
+  <p class="lede">Select an app to read its privacy policy. Each policy has its own link to paste into an app store listing.</p>
+
+  <div class="tools">
+    <label class="sr" for="search">Search apps</label>
+    <input id="search" type="search" placeholder="Search apps" autocomplete="off">
+    <button id="refresh" type="button">Refresh</button>
+  </div>
+
+  <p id="count" class="count" aria-live="polite"></p>
+  <p id="status" role="status"></p>
+  <ul id="list"></ul>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  // Leave owner, repo and branch empty to auto-detect from the site address.
+  // Fill them in only if you use a custom domain.
+  var CONFIG = {
+    owner: "",
+    repo: "",
+    branch: "",
+    siteTitle: "Privacy policies",
+    // File names that never appear in the list (lowercase).
+    // Files starting with "_" or "." are always hidden.
+    hide: ["index.html", "404.html"]
+  };
+
+  var listEl = document.getElementById("list");
+  var statusEl = document.getElementById("status");
+  var searchEl = document.getElementById("search");
+  var countEl = document.getElementById("count");
+
+  var baseUrl = new URL(".", location.href);
+  var pages = [];
+
+  if (CONFIG.siteTitle) document.title = CONFIG.siteTitle;
+
+  function detect() {
+    var owner = CONFIG.owner;
+    var repo = CONFIG.repo;
+    var host = location.hostname;
+    var parts = location.pathname.split("/").filter(Boolean);
+    if (!owner && /\.github\.io$/i.test(host)) owner = host.split(".")[0];
+    if (!repo && owner) {
+      var first = parts[0];
+      repo = first && !/\.html?$/i.test(first) ? first : owner + ".github.io";
+    }
+    return { owner: owner, repo: repo };
+  }
+
+  // GitHub Pages serves my-app.html at /my-app, so links drop the .html.
+  function slugOf(file) {
+    return file.replace(/\.html$/, "");
+  }
+
+  function prettify(file) {
+    var s = file.replace(/\.html?$/i, "").replace(/[-_]+/g, " ").replace(/\s+/g, " ").trim();
+    return s.charAt(0).toUpperCase() + s.slice(1);
+  }
+
+  function showMessage(text, isError) {
+    listEl.textContent = "";
+    countEl.textContent = "";
+    statusEl.textContent = text;
+    statusEl.className = isError ? "error" : "";
+  }
+
+  function copyLink(text, btn) {
+    function done() {
+      btn.textContent = "Copied";
+      setTimeout(function () { btn.textContent = "Copy link"; }, 1500);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else {
+      fallback();
+    }
+    function fallback() {
+      var t = document.createElement("textarea");
+      t.value = text;
+      t.style.position = "fixed";
+      t.style.opacity = "0";
+      document.body.appendChild(t);
+      t.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      t.remove();
+      done();
+    }
+  }
+
+  function buildRow(p) {
+    var li = document.createElement("li");
+
+    var a = document.createElement("a");
+    a.className = "open";
+    a.href = p.url;
+
+    var name = document.createElement("span");
+    name.className = "name";
+    name.textContent = p.title;
+
+    var path = document.createElement("span");
+    path.className = "path";
+    path.appendChild(document.createTextNode(baseUrl.host + baseUrl.pathname));
+    var strong = document.createElement("b");
+    strong.textContent = p.slug;
+    path.appendChild(strong);
+
+    a.appendChild(name);
+    a.appendChild(path);
+
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.textContent = "Copy link";
+    btn.setAttribute("aria-label", "Copy link to " + p.title);
+    btn.addEventListener("click", function () { copyLink(p.url, btn); });
+
+    li.appendChild(a);
+    li.appendChild(btn);
+
+    p.row = li;
+    p.nameEl = name;
+    return li;
+  }
+
+  function applyFilter() {
+    var q = searchEl.value.trim().toLowerCase();
+    var visible = 0;
+    pages.forEach(function (p) {
+      var match = !q || p.title.toLowerCase().indexOf(q) !== -1 || p.file.toLowerCase().indexOf(q) !== -1;
+      p.row.hidden = !match;
+      if (match) visible++;
+    });
+    if (!pages.length) return;
+    if (q && !visible) {
+      countEl.textContent = "";
+      statusEl.className = "";
+      statusEl.textContent = "No policies match “" + searchEl.value.trim() + "”.";
+    } else {
+      statusEl.textContent = "";
+      countEl.textContent = q
+        ? visible + " of " + pages.length + " policies"
+        : pages.length + (pages.length === 1 ? " policy" : " policies");
+    }
+  }
+
+  function fetchTitle(p) {
+    return fetch(p.url, { cache: "no-cache" })
+      .then(function (r) { return r.ok ? r.text() : ""; })
+      .then(function (html) {
+        if (!html) return;
+        var t = new DOMParser().parseFromString(html, "text/html").title.trim();
+        if (t) {
+          p.title = t;
+          p.nameEl.textContent = t;
+        }
+      })
+      .catch(function () {});
+  }
+
+  function showFiles(files) {
+    files.sort(function (a, b) {
+      return a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" });
+    });
+    pages = files.map(function (file) {
+      var slug = slugOf(file);
+      return { file: file, slug: slug, url: new URL(encodeURIComponent(slug), baseUrl).href, title: prettify(file) };
+    });
+    listEl.textContent = "";
+    statusEl.textContent = "";
+
+    if (!pages.length) {
+      countEl.textContent = "";
+      showMessage("No policies yet. Add an HTML file such as my-app.html to the root of your repository. It appears here once GitHub finishes publishing it, usually within a minute.", false);
+      return;
+    }
+
+    pages.forEach(function (p) { listEl.appendChild(buildRow(p)); });
+    applyFilter();
+    pages.forEach(fetchTitle);
+  }
+
+  function load(force) {
+    if (location.protocol === "file:") {
+      showMessage("This list is built from your GitHub repository, so it only works from your published site address (for example, yourname.github.io/your-repo/).", true);
+      return;
+    }
+    var d = detect();
+    if (!d.owner || !d.repo) {
+      showMessage("Couldn’t work out which repository this site belongs to. Open index.html and fill in owner and repo in the CONFIG block at the top of the script.", true);
+      return;
+    }
+
+    showMessage("Loading policies…", false);
+
+    var key = "pageIndex:" + d.owner + "/" + d.repo + "/" + CONFIG.branch;
+    if (!force) {
+      try {
+        var cached = JSON.parse(sessionStorage.getItem(key));
+        if (cached && Date.now() - cached.t < 60000) {
+          showFiles(cached.files);
+          return;
+        }
+      } catch (e) {}
+    }
+
+    var api = "https://api.github.com/repos/" + encodeURIComponent(d.owner) + "/" + encodeURIComponent(d.repo) + "/contents/" +
+      (CONFIG.branch ? "?ref=" + encodeURIComponent(CONFIG.branch) : "");
+
+    fetch(api, { headers: { Accept: "application/vnd.github+json" } })
+      .then(function (res) {
+        if (res.status === 404) {
+          throw new Error("GitHub has no public repository called " + d.owner + "/" + d.repo + ". Make sure the repository is public. If your site uses a custom domain or a different repository name, set owner and repo in the CONFIG block at the top of index.html.");
+        }
+        if (res.status === 403 || res.status === 429) {
+          throw new Error("GitHub’s API limit was reached (60 requests an hour per network). Try again in a few minutes.");
+        }
+        if (!res.ok) throw new Error("GitHub returned an error (" + res.status + "). Try again in a moment.");
+        return res.json();
+      })
+      .then(function (data) {
+        if (!Array.isArray(data)) throw new Error("Couldn’t read the repository’s root folder.");
+        var hide = CONFIG.hide.map(function (h) { return h.toLowerCase(); });
+        var files = data
+          .filter(function (f) {
+            var n = f.name;
+            return f.type === "file" &&
+              /\.html?$/i.test(n) &&
+              hide.indexOf(n.toLowerCase()) === -1 &&
+              n.charAt(0) !== "_" &&
+              n.charAt(0) !== ".";
+          })
+          .map(function (f) { return f.name; });
+        try { sessionStorage.setItem(key, JSON.stringify({ t: Date.now(), files: files })); } catch (e) {}
+        showFiles(files);
+      })
+      .catch(function (err) {
+        var offline = err instanceof TypeError;
+        showMessage(offline ? "Couldn’t reach GitHub. Check your connection, then select Refresh." : err.message, true);
+      });
+  }
+
+  searchEl.addEventListener("input", applyFilter);
+  document.getElementById("refresh").addEventListener("click", function () { load(true); });
+  load(false);
+})();
+</script>
+</body>
+</html>
